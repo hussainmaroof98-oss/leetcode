@@ -1,18 +1,21 @@
 class Solution:
     def isValid(self, s: str) -> bool:
+        if len(s) % 2:
+            return False
+
         l=[]
-        
         d={'(':')','{':'}','[':']'}
-        l1=['(','{','[']
-        l2=[')','}',']']
+        half=len(s)//2
+
         for i in s:
-            if(i in l1):
-                l.append(i)
-            elif(i in l2):
-                if(len(l)==0 or d[l.pop()]!=i):
+            if i in d:
+                if len(l)==half:
                     return False
-        return len(l)==0
-        
+                l.append(i)
+            elif not l or d[l.pop()]!=i:
+                return False
+
+        return not l
         
 
         
